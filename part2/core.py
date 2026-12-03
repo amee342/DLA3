@@ -5,7 +5,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 import torchvision
 from torch.utils.data import DataLoader, Dataset, Subset
-from torchvision.transforms import Compose, ToTensor
+from torchvision.transforms import Compose, Grayscale, Resize, ToTensor
 
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -194,3 +194,41 @@ def train_loader(model, trainloader, xval, yval, device, lr, epochs):
         print(
             f"epoch {epoch + 1}: train loss {running_loss / n:.4f}, val acc {val_acc:.4f}"
         )
+
+
+# -----------------------------------------------------------------------------
+# Question 12 / 17: Variable-resolution MNIST, resized to a fixed solution
+# -----------------------------------------------------------------------------
+
+VARRES_DIR = DATA_DIR / "mnist-varres"
+
+
+def varres_split(n, val_size=10_000, seed=0):
+    """Randomly split n instances inside mnist-varres/train into train/validation.
+
+    Shared with the variable-resolution network (Part 3), so both models are tuned
+    and compared on exactly the same split."""
+    idx = torch.randperm(n, generator=torch.Generator().manual_seed(seed))
+    return idx[val_size:], idx[:val_size]
+
+
+def load_varres_resized(size=28, val_size=10_000, batch=1000, seed=0, data=VARRES_DIR):
+    """
+    Question 12: load mnist-varres with every image resized to (size, size)
+
+    Returns in-memory tensors for training, validation, and test, as in Question 7.
+    """
+    tf = Compose([Grayscale(), Resize((size, size)), ToTensor()])
+    train_full = torchvision.datasets.ImageFolder(data / "train", transform=tf)
+    test = torchvision.datasets.ImageFolder(data / "test", transform=tf)
+
+    train_idx, val_idx = varres_split(len(train_full), val_size=val_size, seed=seed)
+    xtrain, ytrain = to_tensors(
+        DataLoader(Subset(train_full, train_idx), batch_size=batch, num_workers=2)
+    )
+    xval, yval = to_tensors(
+        DataLoader(Subset(train_full, val_idx), batch_size=batch, num_workers=2)
+    )
+    xtest, ytest = to_tensors(DataLoader(test, batch_size=batch, num_workers=2))
+
+    return (xtrain, ytrain), (xval, yval), (xtest, ytest)
