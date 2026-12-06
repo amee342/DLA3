@@ -12,11 +12,10 @@ from core import ConvNet, evaluate, get_device, load_mnist, train
 SEED = 0
 
 SETTINGS = [
-    {"lr": 1e-4, "epochs": 5, "batch_size": 16},
-    {"lr": 3e-4, "epochs": 5, "batch_size": 16},
-    {"lr": 1e-3, "epochs": 5, "batch_size": 16},
-    {"lr": 3e-3, "epochs": 5, "batch_size": 16},
+    {"lr": 1e-4, "epochs": 10, "batch_size": 16},
+    {"lr": 3e-4, "epochs": 10, "batch_size": 16},
     {"lr": 1e-3, "epochs": 10, "batch_size": 16},
+    {"lr": 3e-3, "epochs": 10, "batch_size": 16},
 ]
 
 RUN_FINAL = True  # only switch on once the hyperparameters are chosen

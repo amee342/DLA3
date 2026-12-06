@@ -16,9 +16,9 @@ from core import ConvNet, evaluate, get_device, load_varres_resized, train
 SEED = 0
 
 SETTINGS = [
-    {"lr": 1e-3, "epochs": 10, "batch_size": 16},  # Q12: same settings as Question 8
+    {"lr": 1e-3, "epochs": 10, "batch_size": 16},  # = Q8 setting (Q12); also Q17 tuning
     {"lr": 3e-4, "epochs": 10, "batch_size": 16},  # Q17 tuning
-    {"lr": 3e-3, "epochs": 10, "batch_size": 16},
+    {"lr": 3e-3, "epochs": 10, "batch_size": 16},  # Q17 tuning
 ]
 
 RUN_FINAL = True  # only switch on once the hyperparameters are chosen
