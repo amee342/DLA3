@@ -232,3 +232,105 @@ def load_varres_resized(size=28, val_size=10_000, batch=1000, seed=0, data=VARRE
     xtest, ytest = to_tensors(DataLoader(test, batch_size=batch, num_workers=2))
 
     return (xtrain, ytrain), (xval, yval), (xtest, ytest)
+
+
+# Questions 14-17: keep each digit at its original resolution.
+
+
+def group_by_size(dataset, indices):
+    images, labels = {}, {}
+    for i in indices:
+        x, y = dataset[int(i)]
+        size = x.shape[-2:]
+        images.setdefault(size, []).append(x)
+        labels.setdefault(size, []).append(y)
+    return {size: (torch.stack(images[size]), torch.tensor(labels[size]))
+            for size in sorted(images)}
+
+
+def load_varres_native(data=VARRES_DIR, val_size=10_000, seed=0, test=False):
+    # Store grayscale bytes on the CPU. Convert just the current batch to [0, 1].
+    tf = Compose([Grayscale(), torchvision.transforms.PILToTensor()])
+    if test:
+        dataset = torchvision.datasets.ImageFolder(data / "test", transform=tf)
+        return group_by_size(dataset, range(len(dataset)))
+
+    full = torchvision.datasets.ImageFolder(data / "train", transform=tf)
+    train_idx, val_idx = varres_split(len(full), val_size, seed)
+    return group_by_size(full, train_idx), group_by_size(full, val_idx)
+
+
+def resolution_batches(groups, batch_size, generator):
+    orders = {size: torch.randperm(len(y), generator=generator)
+              for size, (_, y) in groups.items()}
+    for start in range(0, max(map(len, orders.values())), batch_size):
+        for size, (x, y) in groups.items():
+            idx = orders[size][start:start + batch_size]
+            if len(idx):
+                yield x[idx], y[idx]
+
+
+class VarResConvNet(nn.Module):
+    def __init__(self, pool="max", n=81):
+        super().__init__()
+        if pool not in ("max", "mean"):
+            raise ValueError(f"Unknown global pooling method: {pool}")
+        self.pool = pool
+        self.conv1 = nn.Conv2d(1, 16, 3, padding=1)
+        self.conv2 = nn.Conv2d(16, 32, 3, padding=1)
+        self.conv3 = nn.Conv2d(32, n, 3, padding=1)
+        self.fc = nn.Linear(n, 10)
+
+    def forward(self, x):
+        x = F.max_pool2d(F.relu(self.conv1(x)), 2)
+        x = F.max_pool2d(F.relu(self.conv2(x)), 2)
+        x = F.max_pool2d(F.relu(self.conv3(x)), 2)
+        if self.pool == "max":
+            x = x.amax(dim=(-2, -1))
+        else:
+            x = x.mean(dim=(-2, -1))
+        return self.fc(x)
+
+
+def image_batch(x, device):
+    return x.to(device, dtype=torch.float32, memory_format=torch.channels_last) / 255
+
+
+@torch.no_grad()
+def evaluate_varres(model, groups, device, batch_size=128):
+    model.eval()
+    correct = torch.zeros((), dtype=torch.long, device=device)
+    total = 0
+    for x, y in groups.values():
+        for start in range(0, len(y), batch_size):
+            xb = image_batch(x[start:start + batch_size], device)
+            yb = y[start:start + batch_size].to(device)
+            correct += (model(xb).argmax(dim=1) == yb).sum()
+            total += len(yb)
+    return correct.item(), total
+
+
+def train_varres(model, train_groups, val_groups, device, lr, epochs, batch_size, seed):
+    optimizer = torch.optim.Adam(model.parameters(), lr=lr)
+    generator = torch.Generator().manual_seed(seed)
+    history = []
+    for epoch in range(1, epochs + 1):
+        model.train()
+        loss_sum = torch.zeros((), device=device)
+        total = 0
+        for xb, yb in resolution_batches(train_groups, batch_size, generator):
+            optimizer.zero_grad()
+            logits = model(image_batch(xb, device))
+            loss = F.cross_entropy(logits, yb.to(device))
+            loss.backward()
+            optimizer.step()
+            loss_sum += loss.detach() * len(yb)
+            total += len(yb)
+
+        correct, count = evaluate_varres(model, val_groups, device)
+        train_loss = loss_sum.item() / total
+        print(f"epoch {epoch}: train loss {train_loss:.4f}, val acc {correct/count:.4f}",
+              flush=True)
+        history.append(dict(epoch=epoch, train_loss=train_loss,
+                            val_correct=correct, val_total=count))
+    return history
