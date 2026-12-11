@@ -1,0 +1,64 @@
+### q8 tuning (RUN_FINAL = False)
+
+=== {'lr': 0.0001, 'epochs': 10, 'batch_size': 16}
+epoch 1: train loss 0.5223, val acc 0.9508
+epoch 2: train loss 0.1346, val acc 0.9663
+epoch 3: train loss 0.0963, val acc 0.9739
+epoch 4: train loss 0.0785, val acc 0.9769
+epoch 5: train loss 0.0673, val acc 0.9801
+epoch 6: train loss 0.0580, val acc 0.9781
+epoch 7: train loss 0.0517, val acc 0.9813
+epoch 8: train loss 0.0458, val acc 0.9819
+epoch 9: train loss 0.0422, val acc 0.9832
+epoch 10: train loss 0.0367, val acc 0.9798
+
+=== {'lr': 0.0003, 'epochs': 10, 'batch_size': 16}
+epoch 1: train loss 0.2818, val acc 0.9700
+epoch 2: train loss 0.0808, val acc 0.9767
+epoch 3: train loss 0.0566, val acc 0.9829
+epoch 4: train loss 0.0431, val acc 0.9864
+epoch 5: train loss 0.0360, val acc 0.9851
+epoch 6: train loss 0.0296, val acc 0.9883
+epoch 7: train loss 0.0256, val acc 0.9877
+epoch 8: train loss 0.0212, val acc 0.9889
+epoch 9: train loss 0.0197, val acc 0.9876
+epoch 10: train loss 0.0152, val acc 0.9860
+
+=== {'lr': 0.001, 'epochs': 10, 'batch_size': 16}
+epoch 1: train loss 0.1689, val acc 0.9750
+epoch 2: train loss 0.0516, val acc 0.9847
+epoch 3: train loss 0.0373, val acc 0.9864
+epoch 4: train loss 0.0292, val acc 0.9894
+epoch 5: train loss 0.0229, val acc 0.9887
+epoch 6: train loss 0.0191, val acc 0.9875
+epoch 7: train loss 0.0160, val acc 0.9874
+epoch 8: train loss 0.0131, val acc 0.9888
+epoch 9: train loss 0.0114, val acc 0.9904
+epoch 10: train loss 0.0101, val acc 0.9893
+
+=== {'lr': 0.003, 'epochs': 10, 'batch_size': 16}
+epoch 1: train loss 0.1378, val acc 0.9769
+epoch 2: train loss 0.0530, val acc 0.9848
+epoch 3: train loss 0.0431, val acc 0.9795
+epoch 4: train loss 0.0374, val acc 0.9866
+epoch 5: train loss 0.0306, val acc 0.9839
+epoch 6: train loss 0.0287, val acc 0.9863
+epoch 7: train loss 0.0252, val acc 0.9860
+epoch 8: train loss 0.0282, val acc 0.9857
+epoch 9: train loss 0.0254, val acc 0.9845
+epoch 10: train loss 0.0250, val acc 0.9833
+
+### q8 final (RUN_FINAL = True)
+
+=== final {'lr': 0.001, 'epochs': 10, 'batch_size': 16}
+epoch 1: train loss 0.1689, val acc 0.9750
+epoch 2: train loss 0.0516, val acc 0.9847
+epoch 3: train loss 0.0373, val acc 0.9864
+epoch 4: train loss 0.0292, val acc 0.9894
+epoch 5: train loss 0.0229, val acc 0.9887
+epoch 6: train loss 0.0191, val acc 0.9875
+epoch 7: train loss 0.0160, val acc 0.9874
+epoch 8: train loss 0.0131, val acc 0.9888
+epoch 9: train loss 0.0114, val acc 0.9904
+epoch 10: train loss 0.0101, val acc 0.9893
+test acc 0.9904

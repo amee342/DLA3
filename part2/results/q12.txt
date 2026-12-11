@@ -1,0 +1,54 @@
+### q12 tuning (RUN_FINAL = False)
+train torch.Size([50000, 1, 28, 28]), val torch.Size([10000, 1, 28, 28]), test torch.Size([10000, 1, 28, 28])
+
+=== {'lr': 0.001, 'epochs': 10, 'batch_size': 16}
+epoch 1: train loss 0.6238, val acc 0.9133
+epoch 2: train loss 0.2430, val acc 0.9330
+epoch 3: train loss 0.1655, val acc 0.9342
+epoch 4: train loss 0.1297, val acc 0.9535
+epoch 5: train loss 0.1041, val acc 0.9577
+epoch 6: train loss 0.0884, val acc 0.9626
+epoch 7: train loss 0.0751, val acc 0.9598
+epoch 8: train loss 0.0641, val acc 0.9588
+epoch 9: train loss 0.0573, val acc 0.9694
+epoch 10: train loss 0.0493, val acc 0.9665
+
+=== {'lr': 0.0003, 'epochs': 10, 'batch_size': 16}
+epoch 1: train loss 1.0376, val acc 0.8123
+epoch 2: train loss 0.4695, val acc 0.8867
+epoch 3: train loss 0.3394, val acc 0.8946
+epoch 4: train loss 0.2715, val acc 0.9283
+epoch 5: train loss 0.2247, val acc 0.9337
+epoch 6: train loss 0.1930, val acc 0.9379
+epoch 7: train loss 0.1674, val acc 0.9467
+epoch 8: train loss 0.1490, val acc 0.9499
+epoch 9: train loss 0.1321, val acc 0.9533
+epoch 10: train loss 0.1204, val acc 0.9497
+
+=== {'lr': 0.003, 'epochs': 10, 'batch_size': 16}
+epoch 1: train loss 0.4688, val acc 0.9365
+epoch 2: train loss 0.1884, val acc 0.9433
+epoch 3: train loss 0.1400, val acc 0.9479
+epoch 4: train loss 0.1200, val acc 0.9582
+epoch 5: train loss 0.1044, val acc 0.9470
+epoch 6: train loss 0.1001, val acc 0.9586
+epoch 7: train loss 0.0900, val acc 0.9605
+epoch 8: train loss 0.0834, val acc 0.9641
+epoch 9: train loss 0.0822, val acc 0.9542
+epoch 10: train loss 0.0750, val acc 0.9554
+
+### q12 final (RUN_FINAL = True)
+train torch.Size([50000, 1, 28, 28]), val torch.Size([10000, 1, 28, 28]), test torch.Size([10000, 1, 28, 28])
+
+=== final {'lr': 0.001, 'epochs': 10, 'batch_size': 16}
+epoch 1: train loss 0.6238, val acc 0.9133
+epoch 2: train loss 0.2430, val acc 0.9330
+epoch 3: train loss 0.1655, val acc 0.9342
+epoch 4: train loss 0.1297, val acc 0.9535
+epoch 5: train loss 0.1041, val acc 0.9577
+epoch 6: train loss 0.0884, val acc 0.9626
+epoch 7: train loss 0.0751, val acc 0.9598
+epoch 8: train loss 0.0641, val acc 0.9588
+epoch 9: train loss 0.0573, val acc 0.9694
+epoch 10: train loss 0.0493, val acc 0.9665
+test acc 0.9676, params 29066

@@ -1,0 +1,79 @@
+### q9 tuning (RUN_FINAL = False)
+
+=== none: []
+epoch 1: train loss 0.1547, val acc 0.9824
+epoch 2: train loss 0.0498, val acc 0.9897
+epoch 3: train loss 0.0343, val acc 0.9877
+epoch 4: train loss 0.0259, val acc 0.9820
+epoch 5: train loss 0.0216, val acc 0.9875
+epoch 6: train loss 0.0162, val acc 0.9849
+epoch 7: train loss 0.0149, val acc 0.9893
+epoch 8: train loss 0.0124, val acc 0.9886
+epoch 9: train loss 0.0113, val acc 0.9862
+epoch 10: train loss 0.0102, val acc 0.9897
+
+=== rotate 10: [RandomRotation(degrees=[-10.0, 10.0], interpolation=nearest, expand=False, fill=0)]
+epoch 1: train loss 0.1748, val acc 0.9798
+epoch 2: train loss 0.0620, val acc 0.9880
+epoch 3: train loss 0.0494, val acc 0.9870
+epoch 4: train loss 0.0393, val acc 0.9883
+epoch 5: train loss 0.0351, val acc 0.9886
+epoch 6: train loss 0.0296, val acc 0.9905
+epoch 7: train loss 0.0273, val acc 0.9912
+epoch 8: train loss 0.0262, val acc 0.9901
+epoch 9: train loss 0.0235, val acc 0.9892
+epoch 10: train loss 0.0213, val acc 0.9897
+
+=== shift 2px: [RandomCrop(size=(28, 28), padding=2)]
+epoch 1: train loss 0.2116, val acc 0.9806
+epoch 2: train loss 0.0695, val acc 0.9872
+epoch 3: train loss 0.0527, val acc 0.9894
+epoch 4: train loss 0.0434, val acc 0.9886
+epoch 5: train loss 0.0387, val acc 0.9897
+epoch 6: train loss 0.0352, val acc 0.9898
+epoch 7: train loss 0.0312, val acc 0.9914
+epoch 8: train loss 0.0296, val acc 0.9920
+epoch 9: train loss 0.0280, val acc 0.9874
+epoch 10: train loss 0.0256, val acc 0.9906
+
+=== affine: [RandomAffine(degrees=[-10.0, 10.0], translate=(0.1, 0.1), scale=(0.9, 1.1))]
+epoch 1: train loss 0.2592, val acc 0.9831
+epoch 2: train loss 0.0976, val acc 0.9863
+epoch 3: train loss 0.0733, val acc 0.9867
+epoch 4: train loss 0.0651, val acc 0.9854
+epoch 5: train loss 0.0602, val acc 0.9893
+epoch 6: train loss 0.0549, val acc 0.9898
+epoch 7: train loss 0.0494, val acc 0.9896
+epoch 8: train loss 0.0477, val acc 0.9897
+epoch 9: train loss 0.0445, val acc 0.9901
+epoch 10: train loss 0.0435, val acc 0.9920
+
+### q9 final (RUN_FINAL = True)
+
+=== none: []
+epoch 1: train loss 0.1547, val acc 0.9824
+epoch 2: train loss 0.0498, val acc 0.9897
+epoch 3: train loss 0.0343, val acc 0.9877
+epoch 4: train loss 0.0259, val acc 0.9820
+epoch 5: train loss 0.0216, val acc 0.9875
+epoch 6: train loss 0.0162, val acc 0.9849
+epoch 7: train loss 0.0149, val acc 0.9893
+epoch 8: train loss 0.0124, val acc 0.9886
+epoch 9: train loss 0.0113, val acc 0.9862
+epoch 10: train loss 0.0102, val acc 0.9897
+test acc 0.9916
+
+=== affine: [RandomAffine(degrees=[-10.0, 10.0], translate=(0.1, 0.1), scale=(0.9, 1.1))]
+epoch 1: train loss 0.2592, val acc 0.9831
+epoch 2: train loss 0.0976, val acc 0.9863
+epoch 3: train loss 0.0733, val acc 0.9867
+epoch 4: train loss 0.0651, val acc 0.9854
+epoch 5: train loss 0.0602, val acc 0.9893
+epoch 6: train loss 0.0549, val acc 0.9898
+epoch 7: train loss 0.0494, val acc 0.9896
+epoch 8: train loss 0.0477, val acc 0.9897
+epoch 9: train loss 0.0445, val acc 0.9901
+epoch 10: train loss 0.0435, val acc 0.9920
+test acc 0.9931
+
+baseline test acc 0.9916, affine test acc 0.9931
