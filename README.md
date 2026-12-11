@@ -23,7 +23,7 @@ Shared code (data loading, networks, training, evaluation) is in [part2_3/core.p
 |---|---|---|
 | Q2 | [part1/q2.ipynb](part1/q2.ipynb): output size checked against `F.conv2d`; unfold → multiply → reshape | in the notebook |
 | Conv2D module | [part1/q3.ipynb](part1/q3.ipynb): `Conv2D` as an `nn.Module`, checked against `F.conv2d` | in the notebook |
-| Q6 | [part1/q6.ipynb](part1/q6.ipynb): `Conv2DFunc` with a hand-written backward, checked with `gradcheck` | in the notebook |
+| Q6 | [part1/q6.ipynb](part1/q6.ipynb): `conv2DFunc` with a hand-written backward, checked with `gradcheck` | in the notebook |
 | Q7 | `load_mnist` and `train` in [core.py](part2_3/core.py) | — |
 | Q8 | [part2_3/q8.py](part2_3/q8.py): learning-rate tuning, then test accuracy | [q8.txt](part2_3/results/q8.txt) |
 | Q9 | [part2_3/q9.py](part2_3/q9.py): augmentations vs. baseline, then test accuracy of both | [q9.txt](part2_3/results/q9.txt) |
