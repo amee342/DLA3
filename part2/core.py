@@ -197,7 +197,7 @@ def train_loader(model, trainloader, xval, yval, device, lr, epochs):
 
 
 # -----------------------------------------------------------------------------
-# Question 12 / 17: Variable-resolution MNIST, resized to a fixed solution
+# Question 12 / 17: Variable-resolution MNIST, resized to a fixed resolution
 # -----------------------------------------------------------------------------
 
 VARRES_DIR = DATA_DIR / "mnist-varres"
@@ -293,7 +293,7 @@ class VarResConvNet(nn.Module):
 
 
 def image_batch(x, device):
-    return x.to(device, dtype=torch.float32, memory_format=torch.channels_last) / 255
+    return x.to(device, dtype=torch.float32) / 255
 
 
 @torch.no_grad()

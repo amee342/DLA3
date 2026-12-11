@@ -1,4 +1,4 @@
-"""Questions 14-16: compare global pooling on native-resolution MNIST."""
+"""Question 16: compare global max and global mean pooling on native-resolution MNIST."""
 
 from os import getpid
 
@@ -22,7 +22,7 @@ def run(pool, lr, data, device):
 
     print(f"training {pool} pooling, lr {lr} on {device}", flush=True)
     torch.manual_seed(SEED)
-    model = VarResConvNet(pool).to(device, memory_format=torch.channels_last)
+    model = VarResConvNet(pool).to(device)
     history = train_varres(model, *data, device, lr, EPOCHS, BATCH_SIZE, SEED)
     result = dict(pool=pool, lr=lr, history=history, weights=model.cpu().state_dict())
     RUN_DIR.mkdir(parents=True, exist_ok=True)

@@ -18,6 +18,8 @@ if __name__ == "__main__":
     del data
     model = VarResConvNet(pool).to(device)
     model.load_state_dict(best["weights"])
+    n_params = sum(p.numel() for p in model.parameters())
+    print(f"params {n_params} (Q15: N = {model.fc.in_features})")
     test = load_varres_native(test=True)
     correct, total = evaluate_varres(model, test, device)
     print(f"Q17 {pool} pooling, lr {best['lr']}: test {correct}/{total} "
